@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Inventory</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      padding: 8px;
+      margin: 5px 0;
+      width: 100%;
+    }
+
+    button {
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    .delete {
+      background: #dc3545;
+    }
+
+    .delete:hover {
+      background: #a71d2a;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Inventory Management</h1>
+
+  <div class="container">
+    <input type="text" id="itemName" placeholder="Item Name" />
+    <input type="number" id="itemQty" placeholder="Quantity" />
+    <button onclick="addItem()">Add Item</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Quantity</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryList"></tbody>
+    </table>
+  </div>
+
+  <script>
+    function addItem() {
+      const name = document.getElementById('itemName').value;
+      const qty = document.getElementById('itemQty').value;
+
+      if (name === '' || qty === '') {
+        alert('Please enter item name and quantity');
+        return;
+      }
+
+      const table = document.getElementById('inventoryList');
+      const row = table.insertRow();
+
+      row.innerHTML = `
+        <td>${name}</td>
+        <td>${qty}</td>
+        <td><button class="delete" onclick="this.parentElement.parentElement.remove()">Delete</button></td>
+      `;
+
+      document.getElementById('itemName').value = '';
+      document.getElementById('itemQty').value = '';
+    }
+  </script>
+
+</body>
+</html>
